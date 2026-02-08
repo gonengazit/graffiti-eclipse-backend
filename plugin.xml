@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?eclipse version="3.4"?>
+<plugin>
+
+   <extension point="org.eclipse.ui.commands">
+      <command id="com.gonengazit.graffiti.eclipse.connect" name="Connect to Graffiti Server" />
+      <command id="com.gonengazit.graffiti.eclipse.add" name="Graffiti: Add to Graph" />
+      <command id="com.gonengazit.graffiti.eclipse.addLine" name="Graffiti: Add Current Line to Graph" />
+      <command id="com.gonengazit.graffiti.eclipse.xref" name="Graffiti: Add XRefs" />
+   </extension>
+
+   <extension point="org.eclipse.ui.handlers">
+      <handler 
+            commandId="com.gonengazit.graffiti.eclipse.connect" 
+            class="com.gonengazit.graffiti.eclipse.handlers.ConnectHandler" />
+      <handler 
+            commandId="com.gonengazit.graffiti.eclipse.add" 
+            class="com.gonengazit.graffiti.eclipse.handlers.AddToGraphHandler" />
+      <handler 
+            commandId="com.gonengazit.graffiti.eclipse.addLine" 
+            class="com.gonengazit.graffiti.eclipse.handlers.AddLineToGraphHandler" />
+      <handler 
+            commandId="com.gonengazit.graffiti.eclipse.xref" 
+            class="com.gonengazit.graffiti.eclipse.handlers.AddXRefHandler" />
+   </extension>
+
+	<extension point="org.eclipse.ui.menus">
+	   <menuContribution locationURI="popup:#TextEditorContext?after=additions">
+	      <menu label="Graffiti" id="com.gonengazit.graffiti.menu">
+	         <command commandId="com.gonengazit.graffiti.eclipse.connect" label="Connect..." />
+	         <separator name="sep1" visible="true" />
+	         <command commandId="com.gonengazit.graffiti.eclipse.add" label="Add to Graph" />
+	         <command commandId="com.gonengazit.graffiti.eclipse.addLine" label="Add Current Line to Graph" />
+	         <command commandId="com.gonengazit.graffiti.eclipse.xref" label="Add XRefs" />
+	      </menu>
+	   </menuContribution>
+	
+	   <menuContribution locationURI="popup:org.eclipse.cdt.ui.editor.CEditor.EditorContext?after=additions">
+	      <reference definitionId="org.eclipse.cdt.ui.codingActionContext" />
+	      <menu label="Graffiti" id="com.gonengazit.graffiti.menu.cdt">
+	         <command commandId="com.gonengazit.graffiti.eclipse.connect" label="Connect..." />
+	         <separator name="sep1" visible="true" />
+	         <command commandId="com.gonengazit.graffiti.eclipse.add" label="Add to Graph" />
+	         <command commandId="com.gonengazit.graffiti.eclipse.addLine" label="Add Current Line to Graph" />
+	         <command commandId="com.gonengazit.graffiti.eclipse.xref" label="Add XRefs" />
+	      </menu>
+	   </menuContribution>
+</extension>
+
+   <extension point="org.eclipse.ui.bindings">
+      <key
+            commandId="com.gonengazit.graffiti.eclipse.add"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M1+M2+A"/>
+      <key
+            commandId="com.gonengazit.graffiti.eclipse.addLine"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M1+M3+A"/>
+      <key
+            commandId="com.gonengazit.graffiti.eclipse.xref"
+            schemeId="org.eclipse.ui.defaultAcceleratorConfiguration"
+            sequence="M1+M2+Q"/>
+   </extension>
+</plugin>

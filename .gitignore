@@ -1,0 +1,17 @@
+# Eclipse / PDE
+bin/
+.metadata/
+.recommenders/
+
+# OS/Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+*.bak
+
+# Build artifacts
+*.class
+*.jar
+dist/
+target/
